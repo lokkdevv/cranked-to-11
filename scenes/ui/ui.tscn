@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://dbmeg6pnxpo4f"]
+
+[ext_resource type="Texture2D" uid="uid://cnbc0du4fux35" path="res://scenes/ui/sprites/poster_01.png" id="1_jcn1r"]
+[ext_resource type="Script" uid="uid://b3vxfevfpr14i" path="res://scenes/ui/ui.gd" id="1_uegxj"]
+[ext_resource type="Texture2D" uid="uid://ilpvbbdrfl2l" path="res://scenes/ui/sprites/poster_02.png" id="2_uegxj"]
+[ext_resource type="Texture2D" uid="uid://brvulo2gm7cj3" path="res://scenes/ui/sprites/poster_03.png" id="3_y220t"]
+[ext_resource type="Texture2D" uid="uid://ci31o2cyjbaas" path="res://scenes/ui/sprites/poster_04.png" id="4_4kltc"]
+[ext_resource type="Texture2D" uid="uid://ck00067snp8ex" path="res://scenes/ui/sprites/poster_05.png" id="5_hl07w"]
+[ext_resource type="Texture2D" uid="uid://cfmcasd2oqqx7" path="res://scenes/ui/sprites/poster_06.png" id="6_swkix"]
+[ext_resource type="Texture2D" uid="uid://ct6aqwxskyojo" path="res://scenes/ui/sprites/poster_08.png" id="7_hc5d0"]
+[ext_resource type="Texture2D" uid="uid://dbpakbugiogih" path="res://scenes/ui/sprites/poster_072.png" id="8_n3vwu"]
+
+[node name="ui" type="CanvasLayer" unique_id=719491211]
+script = ExtResource("1_uegxj")
+
+[node name="art_timer" type="Timer" parent="." unique_id=788519902]
+unique_name_in_owner = true
+wait_time = 0.009999999999999998
+
+[node name="death_screen" type="Control" parent="." unique_id=2000405110]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="ColorRect" parent="death_screen" unique_id=1364800897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="0" type="Sprite2D" parent="death_screen" unique_id=1937284725]
+position = Vector2(1554, 355)
+texture = ExtResource("1_jcn1r")
+
+[node name="1" type="Sprite2D" parent="death_screen" unique_id=1827422628]
+position = Vector2(1229, 700)
+texture = ExtResource("2_uegxj")
+
+[node name="2" type="Sprite2D" parent="death_screen" unique_id=695127552]
+position = Vector2(889, 490)
+texture = ExtResource("6_swkix")
+
+[node name="3" type="Sprite2D" parent="death_screen" unique_id=1503794750]
+position = Vector2(1800, 975)
+texture = ExtResource("7_hc5d0")
+
+[node name="4" type="Sprite2D" parent="death_screen" unique_id=2099518869]
+position = Vector2(1528, 934)
+texture = ExtResource("7_hc5d0")
+
+[node name="5" type="Sprite2D" parent="death_screen" unique_id=900972286]
+position = Vector2(1214, 918)
+texture = ExtResource("7_hc5d0")
+
+[node name="6" type="Sprite2D" parent="death_screen" unique_id=410291551]
+position = Vector2(560, 773)
+texture = ExtResource("8_n3vwu")
+
+[node name="7" type="Sprite2D" parent="death_screen" unique_id=1325203499]
+position = Vector2(453, 503)
+texture = ExtResource("3_y220t")
+
+[node name="8" type="Sprite2D" parent="death_screen" unique_id=324689720]
+position = Vector2(673, 187)
+texture = ExtResource("3_y220t")
+
+[node name="9" type="Sprite2D" parent="death_screen" unique_id=561143013]
+position = Vector2(912, 459)
+texture = ExtResource("3_y220t")
+
+[node name="10" type="Sprite2D" parent="death_screen" unique_id=1963426454]
+position = Vector2(1125, 179)
+texture = ExtResource("3_y220t")
+
+[node name="11" type="Sprite2D" parent="death_screen" unique_id=1049121679]
+position = Vector2(983, 970)
+rotation = 4.2324233
+texture = ExtResource("5_hl07w")
+
+[node name="12" type="Sprite2D" parent="death_screen" unique_id=1284739826]
+position = Vector2(859, 965)
+rotation = 4.2324233
+texture = ExtResource("5_hl07w")
+
+[node name="13" type="Sprite2D" parent="death_screen" unique_id=570092002]
+position = Vector2(750, 978)
+rotation = 4.2324233
+texture = ExtResource("5_hl07w")
+
+[node name="14" type="Sprite2D" parent="death_screen" unique_id=45821557]
+position = Vector2(636, 978.00006)
+rotation = 4.2324233
+texture = ExtResource("5_hl07w")
+
+[node name="15" type="Sprite2D" parent="death_screen" unique_id=959416358]
+position = Vector2(418, 949)
+texture = ExtResource("7_hc5d0")
+
+[node name="16" type="Sprite2D" parent="death_screen" unique_id=366288024]
+position = Vector2(128, 957)
+texture = ExtResource("7_hc5d0")
+
+[node name="17" type="Sprite2D" parent="death_screen" unique_id=464943117]
+position = Vector2(135, 521)
+texture = ExtResource("2_uegxj")
+
+[node name="18" type="Sprite2D" parent="death_screen" unique_id=483669742]
+position = Vector2(148, 220)
+texture = ExtResource("2_uegxj")
+
+[node name="19" type="Sprite2D" parent="death_screen" unique_id=196531194]
+position = Vector2(177, 13)
+texture = ExtResource("2_uegxj")
+
+[node name="20" type="Sprite2D" parent="death_screen" unique_id=73393829]
+position = Vector2(417, 35.99997)
+rotation = -3.1084313
+texture = ExtResource("4_4kltc")
+
+[node name="21" type="Sprite2D" parent="death_screen" unique_id=1586243701]
+position = Vector2(389, 119)
+rotation = -3.1084313
+texture = ExtResource("4_4kltc")
+
+[node name="22" type="Sprite2D" parent="death_screen" unique_id=678332813]
+position = Vector2(371, 215)
+rotation = -3.1084313
+texture = ExtResource("4_4kltc")
+
+[node name="23" type="Sprite2D" parent="death_screen" unique_id=1664087781]
+position = Vector2(1232, 482)
+texture = ExtResource("1_jcn1r")
+
+[node name="24" type="Sprite2D" parent="death_screen" unique_id=1420805870]
+position = Vector2(1528, 576)
+texture = ExtResource("1_jcn1r")
+
+[node name="25" type="Sprite2D" parent="death_screen" unique_id=578281723]
+position = Vector2(1414, 148)
+texture = ExtResource("1_jcn1r")
+
+[node name="26" type="Sprite2D" parent="death_screen" unique_id=1397784734]
+position = Vector2(1725, 422)
+rotation = 1.5707964
+texture = ExtResource("8_n3vwu")
+
+[node name="ui" type="Control" parent="." unique_id=94156582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="health" type="HBoxContainer" parent="ui" unique_id=1519098610]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hint direction" type="Control" parent="ui" unique_id=851827780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="timeout" from="art_timer" to="." method="_on_art_timer_timeout"]
