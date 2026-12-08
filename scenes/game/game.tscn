@@ -43,3 +43,31 @@ color = Color(0.28024164, 0.31638634, 0.60624796, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=684410974]
 position = Vector2(1106, 540.5)
 shape = SubResource("RectangleShape2D_7h61r")
+
+[node name="platform2" type="StaticBody2D" parent="." unique_id=1668852868]
+position = Vector2(303, 141)
+
+[node name="ColorRect" type="ColorRect" parent="platform2" unique_id=1072718348]
+offset_left = 997.0
+offset_top = 517.0
+offset_right = 1215.0
+offset_bottom = 564.0
+color = Color(0.28024164, 0.31638634, 0.60624796, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform2" unique_id=1397532420]
+position = Vector2(1106, 540.5)
+shape = SubResource("RectangleShape2D_7h61r")
+
+[node name="platform3" type="StaticBody2D" parent="." unique_id=1816052114]
+position = Vector2(580, 263)
+
+[node name="ColorRect" type="ColorRect" parent="platform3" unique_id=432731072]
+offset_left = 997.0
+offset_top = 517.0
+offset_right = 1215.0
+offset_bottom = 564.0
+color = Color(0.28024164, 0.31638634, 0.60624796, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform3" unique_id=1649365919]
+position = Vector2(1106, 540.5)
+shape = SubResource("RectangleShape2D_7h61r")

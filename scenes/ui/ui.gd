@@ -7,7 +7,7 @@ func _ready() -> void:
 	for child in death_screen.get_children():
 		child.visible = 0
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		_show_art()
 	
