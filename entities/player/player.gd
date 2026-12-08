@@ -1,31 +1,35 @@
 extends CharacterBody2D
 
 @onready var cayote_timer: Timer = $cayote_timer
+@onready var bullet_scene: PackedScene = preload("res://entities/bullet/bullet.tscn")
 
 enum player_state {
 	IDLE,
 	MOVE,
-	JUMP,
-	SHOOT
+	JUMP
 }
 
 var state: player_state = player_state.IDLE
 var was_on_ground: bool
 var direction: float
+var pointing: Vector2
+
 const JUMP_BUFFER_TIMER: float = 0.1
 const FRICTION: float     = 30.0
 const AIR_FRICTION: float = 10.0
 const ACCELERATION: float = 200.0
-const GRAVITY: float      = 70.0
-const FALL_GRAVITY: float = 90.0
-const JUMP_FORCE: float   = -1100.0
+const GRAVITY: float      = 3000.0
+const FALL_GRAVITY: float = 3500.0
+const JUMP_FORCE: float   = -900.0
 const MAX_VELOCITY: float = 350.0
 
-func _update(_delta: float) -> void:
-	pass
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("shoot"):
+		shoot()
 
 func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
+	pointing = Vector2(direction, Input.get_axis("up", "down"))
 	
 	match state:
 		player_state.IDLE:
@@ -34,9 +38,7 @@ func _physics_process(delta: float) -> void:
 			move_state(delta)
 		player_state.JUMP:
 			jump_state(delta)
-		player_state.SHOOT:
-			shoot_state(delta)
-	
+
 	was_on_ground = is_on_floor()
 	move_and_slide()
 	if is_on_floor() and not was_on_ground:
@@ -60,7 +62,7 @@ func _handle_gravity(delta: float):
 		change_state(player_state.JUMP)
 	
 	if not is_on_floor():
-		velocity.y += _get_gravity()
+		velocity.y += _get_gravity() * delta
 
 func idle_state(delta: float):
 	if direction != 0:
@@ -89,8 +91,14 @@ func jump_state(_delta: float):
 	else:
 		change_state(player_state.MOVE)
 
-func shoot_state(_delta: float):
-	pass
+
+## TO DO: Implement shooting
+func shoot():
+	var bullet: Area2D = bullet_scene.instantiate()
+	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = global_position
+	pointing = pointing.normalized()
+	bullet.rotation = asin(pointing.y)
 
 func change_state(new_state: player_state):
 	state = new_state

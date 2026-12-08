@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dbmeg6pnxpo4f" path="res://scenes/ui/ui.tscn" id="1_sul5r"]
 [ext_resource type="PackedScene" uid="uid://cimj7s1yig5a4" path="res://entities/player/player.tscn" id="2_7h61r"]
+[ext_resource type="PackedScene" uid="uid://btpbd4vb1pcsd" path="res://entities/bullet/bullet.tscn" id="3_0sr1o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7tajl"]
 size = Vector2(1770, 99)
@@ -71,3 +72,6 @@ color = Color(0.28024164, 0.31638634, 0.60624796, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform3" unique_id=1649365919]
 position = Vector2(1106, 540.5)
 shape = SubResource("RectangleShape2D_7h61r")
+
+[node name="bullet" parent="." unique_id=1586427522 instance=ExtResource("3_0sr1o")]
+position = Vector2(403, 618)
