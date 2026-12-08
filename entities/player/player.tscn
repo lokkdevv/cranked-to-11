@@ -16,6 +16,6 @@ offset_bottom = 40.0
 position = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_7tajl")
 
-[node name="Label" type="Label" parent="." unique_id=149147461]
-offset_top = -23.0
-offset_right = 40.0
+[node name="cayote_timer" type="Timer" parent="." unique_id=1420901311]
+wait_time = 0.1
+one_shot = true
