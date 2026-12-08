@@ -10,7 +10,9 @@ enum player_state {
 }
 
 var state: player_state = player_state.IDLE
+var was_on_ground: bool
 var direction: float
+const JUMP_BUFFER_TIMER: float = 0.1
 const FRICTION: float     = 30.0
 const AIR_FRICTION: float = 10.0
 const ACCELERATION: float = 200.0
@@ -22,37 +24,45 @@ const MAX_VELOCITY: float = 350.0
 func _update(_delta: float) -> void:
 	pass
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
 	
 	match state:
 		player_state.IDLE:
-			idle_state()
+			idle_state(delta)
 		player_state.MOVE:
-			move_state()
+			move_state(delta)
 		player_state.JUMP:
-			jump_state()
+			jump_state(delta)
 		player_state.SHOOT:
-			shoot_state()
+			shoot_state(delta)
 	
-	# TO DO: implement cayote time #
-	
+	was_on_ground = is_on_floor()
 	move_and_slide()
+	if is_on_floor() and not was_on_ground:
+		cayote_timer.start()
+
 
 func _get_gravity():
 	if velocity.y < 0:
 		return GRAVITY
 	return FALL_GRAVITY
-func _handle_gravity():
+func _handle_gravity(delta: float):
 	if Input.is_action_just_released("jump") and velocity.y < 0:
-		velocity.y = JUMP_FORCE/2
-	if Input.is_action_just_pressed("jump") or not cayote_timer.is_stopped():
+		velocity.y /= 2
+	if Input.is_action_just_pressed("jump") and not is_on_floor():
+		if is_on_floor():
+			change_state(player_state.JUMP)
+		await get_tree().create_timer(JUMP_BUFFER_TIMER).timeout
+		if is_on_floor():
+			change_state(player_state.JUMP)
+	if Input.is_action_just_pressed("jump") and (is_on_floor() or not cayote_timer.is_stopped()):
 		change_state(player_state.JUMP)
 	
 	if not is_on_floor():
 		velocity.y += _get_gravity()
 
-func idle_state():
+func idle_state(delta: float):
 	if direction != 0:
 		change_state(player_state.MOVE)
 	
@@ -61,26 +71,25 @@ func idle_state():
 	elif velocity.x != 0 and not is_on_floor():
 		velocity.x = move_toward(velocity.x, 0, AIR_FRICTION)
 	
-	_handle_gravity()
+	_handle_gravity(delta)
 
-func move_state():
+func move_state(delta: float):
 	velocity.x = move_toward(velocity.x, direction * MAX_VELOCITY, ACCELERATION)
 	
 	if direction == 0:
 		change_state(player_state.IDLE)
 	
-	_handle_gravity()
+	_handle_gravity(delta)
 
-func jump_state():
-	if is_on_floor():
-		velocity.y = JUMP_FORCE
+func jump_state(_delta: float):
+	velocity.y = JUMP_FORCE
 	
 	if direction == 0:
 		change_state(player_state.IDLE)
 	else:
 		change_state(player_state.MOVE)
 
-func shoot_state():
+func shoot_state(_delta: float):
 	pass
 
 func change_state(new_state: player_state):

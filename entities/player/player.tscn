@@ -9,13 +9,12 @@ size = Vector2(40, 40)
 script = ExtResource("1_symyc")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1835683224]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=678618557]
-position = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_7tajl")
 
-[node name="cayote_timer" type="Timer" parent="." unique_id=1420901311]
-wait_time = 0.1
-one_shot = true
+[node name="cayote_timer" type="Timer" parent="." unique_id=1667945148]
