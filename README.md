@@ -12,4 +12,3 @@ To contribute to this project:
 5. Click **Import & Edit** to open the project.
 
 Make your changes and test them :).
-

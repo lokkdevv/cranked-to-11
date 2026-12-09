@@ -3,6 +3,9 @@ extends CharacterBody2D
 @onready var cayote_timer: Timer = $cayote_timer
 @onready var bullet_scene: PackedScene = preload("res://entities/bullet/bullet.tscn")
 
+@export var max_health = 5
+var health = max_health
+
 enum player_state {
 	IDLE,
 	MOVE,
@@ -102,3 +105,11 @@ func shoot():
 
 func change_state(new_state: player_state):
 	state = new_state
+
+
+func take_damage(damage):
+	
+	health -= damage
+	
+	if health <= 0:
+		queue_free()
