@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://udadc3rgnpbt"]
+
+[ext_resource type="Script" uid="uid://l3vyewvhh5kh" path="res://entities/water_drop/water_drop.gd" id="1_ifw0h"]
+[ext_resource type="Texture2D" uid="uid://pgdplf6bj65v" path="res://entities/water_drop/assets/Drop 1.png" id="2_ifw0h"]
+[ext_resource type="Texture2D" uid="uid://bmumxi7q7b2h0" path="res://entities/water_drop/assets/Drop 2.png" id="3_rkh16"]
+[ext_resource type="Texture2D" uid="uid://koknnru8tctf" path="res://entities/water_drop/assets/Drop 3.png" id="4_dv1jy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hwn43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ifw0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rkh16")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dv1jy")
+}],
+"loop": 1,
+"name": &"splat",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k3piy"]
+radius = 24.0
+height = 62.0
+
+[sub_resource type="Animation" id="Animation_gqumb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.1)]
+}
+
+[sub_resource type="Animation" id="Animation_hwn43"]
+resource_name = "cool guy"
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33303115, 0.36666667, 0.73333335, 0.76666665, 1.0666667, 1.1, 1.3666667, 1.4),
+"transitions": PackedFloat32Array(1.5691681, 1.2311445, 0.5547847, 1.5691684, 0.6155722, 1.1892072, 0.6597539, 1.3195081, 0.659754),
+"update": 0,
+"values": [0.0, -0.13962634, -0.13962634, 0.0, 0.0, 0.13962634, 0.13962634, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.4, 0.7, 0.73333335, 1, 1.0333333, 1.4),
+"transitions": PackedFloat32Array(1.5157167, 1.5157167, 0.70710677, 1.5691684, 0.7845841, 1.3660405, 0.6830202, 0.61557233),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(0.09, 0.09), Vector2(0.09, 0.09), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.11, 0.11), Vector2(0.11, 0.11), Vector2(0.1, 0.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xyw20"]
+_data = {
+&"RESET": SubResource("Animation_gqumb"),
+&"cool guy": SubResource("Animation_hwn43")
+}
+
+[node name="Water_drop" type="RigidBody2D" unique_id=1269398243]
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 0.03
+script = ExtResource("1_ifw0h")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1741506845]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=601284317]
+position = Vector2(-12.999999, 13.999999)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_hwn43")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1710988430]
+shape = SubResource("CapsuleShape2D_k3piy")
+
+[node name="Timer" type="Timer" parent="." unique_id=1105742655]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=763587618]
+libraries/ = SubResource("AnimationLibrary_xyw20")
+autoplay = &"cool guy"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,22 +1,20 @@
 extends Area2D
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-const SPEED: float = 300.0
+const SPEED: float = 800.0
 
 @export var pierce = 0
 @export var damage = 1
 
 func _ready() -> void:
-	pass
+	animated_sprite_2d.play("default")
 
 func _process(delta: float) -> void:
-	position.x += cos(rotation) * SPEED * delta
-	position.y += sin(rotation) * SPEED * delta
-
+	position += Vector2(SPEED, 0).rotated(rotation) * delta
 
 func _on_despawn_timer_timeout() -> void:
 	queue_free()
-
 
 func _on_body_entered(body: Node2D) -> void:
 	

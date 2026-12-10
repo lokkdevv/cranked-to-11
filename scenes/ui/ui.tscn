@@ -9,12 +9,227 @@
 [ext_resource type="Texture2D" uid="uid://cfmcasd2oqqx7" path="res://scenes/ui/sprites/poster_06.png" id="6_swkix"]
 [ext_resource type="Texture2D" uid="uid://ct6aqwxskyojo" path="res://scenes/ui/sprites/poster_08.png" id="7_hc5d0"]
 [ext_resource type="Texture2D" uid="uid://dbpakbugiogih" path="res://scenes/ui/sprites/poster_072.png" id="8_n3vwu"]
+[ext_resource type="Texture2D" uid="uid://cnkux18m15f5o" path="res://assets/vignete.png" id="10_y220t"]
+[ext_resource type="Texture2D" uid="uid://bsvto4t1mavn5" path="res://assets/corner_animation/000.png" id="11_hc5d0"]
+[ext_resource type="Texture2D" uid="uid://ckt0hxs0vpimd" path="res://assets/corner_animation/001.png" id="12_n3vwu"]
+[ext_resource type="Texture2D" uid="uid://5sixewbjh6yq" path="res://assets/heart.png" id="13_0i47d"]
+[ext_resource type="Theme" uid="uid://c88xk2adk6i1d" path="res://theme_01.tres" id="13_n3vwu"]
+[ext_resource type="Texture2D" uid="uid://yphdrwfnvk0p" path="res://assets/face_expression_02.png" id="14_4w2x3"]
+[ext_resource type="Texture2D" uid="uid://t8vksfc35p1u" path="res://assets/heart_filled.png" id="14_mgwkc"]
+[ext_resource type="Texture2D" uid="uid://gbfm8k7mb8pl" path="res://assets/face_expression_03.png" id="15_svq4k"]
+[ext_resource type="Texture2D" uid="uid://bvluvh4l8fu4b" path="res://assets/face_expression_01.png" id="16_ygedu"]
+
+[sub_resource type="Animation" id="Animation_oopc8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ui/corner/fry:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ui/corner/fry:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ui/health:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(78.99999, 16.999998)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ui/health:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ui/face_expression:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ui/face_expression:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ui/face_expression/hurt:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ui/face_expression/angry:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qmss2"]
+resource_name = "take_damage"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ui/corner/fry:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.08726646, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ui/corner/fry:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 10), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ui/health:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.27),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(78.99999, 16.999998), Vector2(79, 27), Vector2(79, 17)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ui/health:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.27),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.08726646, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ui/face_expression:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.29),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 10), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ui/face_expression:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.29),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.08726646, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ui/face_expression/hurt:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ui/face_expression/angry:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_26a3v"]
+_data = {
+&"RESET": SubResource("Animation_oopc8"),
+&"take_damage": SubResource("Animation_qmss2")
+}
 
 [node name="ui" type="CanvasLayer" unique_id=719491211]
 script = ExtResource("1_uegxj")
 
 [node name="death_screen" type="Control" parent="." unique_id=2000405110]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -155,11 +370,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="health" type="HBoxContainer" parent="ui" unique_id=1519098610]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="hint direction" type="Control" parent="ui" unique_id=851827780]
 layout_mode = 1
 anchors_preset = 15
@@ -167,3 +377,112 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="vignete" type="TextureRect" parent="ui" unique_id=677563799]
+modulate = Color(0, 0, 0, 0.1254902)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_y220t")
+
+[node name="corner" type="Control" parent="ui" unique_id=2116229873]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="background_corner" type="TextureRect" parent="ui/corner" unique_id=1010598479]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 512.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("11_hc5d0")
+
+[node name="fry" type="TextureRect" parent="ui/corner" unique_id=579351017]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 512.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("12_n3vwu")
+
+[node name="ColorRect" type="ColorRect" parent="ui/corner" unique_id=1529532117]
+layout_mode = 0
+offset_left = 311.0
+offset_top = -9.0
+offset_right = 655.0
+offset_bottom = 104.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ui/corner" unique_id=1644138686]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 15.0
+offset_right = 711.0
+offset_bottom = 92.0
+theme = ExtResource("13_n3vwu")
+text = "10:20:06"
+
+[node name="face_expression" type="Control" parent="ui" unique_id=16398883]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+
+[node name="angry" type="TextureRect" parent="ui/face_expression" unique_id=471731989]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 154.0
+offset_right = 404.0
+offset_bottom = 410.0
+texture = ExtResource("14_4w2x3")
+
+[node name="hurt" type="TextureRect" parent="ui/face_expression" unique_id=1142470770]
+visible = false
+layout_mode = 0
+offset_left = 106.0
+offset_top = 176.0
+offset_right = 362.0
+offset_bottom = 432.0
+texture = ExtResource("15_svq4k")
+
+[node name="smug" type="TextureRect" parent="ui/face_expression" unique_id=1589675114]
+visible = false
+layout_mode = 0
+offset_left = 148.0
+offset_top = 140.0
+offset_right = 404.0
+offset_bottom = 396.0
+texture = ExtResource("16_ygedu")
+
+[node name="health" type="HBoxContainer" parent="ui" unique_id=1519098610]
+layout_mode = 0
+offset_left = 78.99999
+offset_top = 16.999998
+offset_right = 923.0
+offset_bottom = 273.0
+scale = Vector2(0.4, 0.4)
+theme_override_constants/separation = -60
+
+[node name="empty_heart_1" type="TextureRect" parent="ui/health" unique_id=13711617]
+layout_mode = 2
+texture = ExtResource("13_0i47d")
+
+[node name="empty_heart_2" type="TextureRect" parent="ui/health" unique_id=2009198592]
+layout_mode = 2
+texture = ExtResource("13_0i47d")
+
+[node name="full_heart_1" type="TextureRect" parent="ui/health" unique_id=686448869]
+layout_mode = 2
+texture = ExtResource("14_mgwkc")
+stretch_mode = 4
+
+[node name="full_heart_2" type="TextureRect" parent="ui/health" unique_id=33006396]
+layout_mode = 2
+texture = ExtResource("14_mgwkc")
+stretch_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1596462189]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_26a3v")

@@ -2,19 +2,51 @@
 
 [ext_resource type="Script" uid="uid://bx6ixgr7t3noj" path="res://entities/bullet/bullet.gd" id="1_78c8h"]
 [ext_resource type="Texture2D" uid="uid://4won1evu3jv1" path="res://assets/white_circle.png" id="2_2kyv7"]
+[ext_resource type="Texture2D" uid="uid://ca3y3ibxfw6bo" path="res://entities/bullet/assets/000.png" id="3_kehkc"]
+[ext_resource type="Texture2D" uid="uid://c28n0icqjqqcd" path="res://entities/bullet/assets/001.png" id="4_pkl8e"]
+[ext_resource type="Texture2D" uid="uid://idoyqb5wurbl" path="res://entities/bullet/assets/002.png" id="5_7jt2a"]
+[ext_resource type="Texture2D" uid="uid://qt0sr6elffno" path="res://entities/bullet/assets/003.png" id="6_nxyys"]
+[ext_resource type="Texture2D" uid="uid://d0jcqxv8nsxwn" path="res://entities/bullet/assets/004.png" id="7_kg0cg"]
+[ext_resource type="Texture2D" uid="uid://xkso48owgq8r" path="res://entities/bullet/assets/005.png" id="8_h4ky4"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7tajl"]
 lifetime_randomness = 0.2
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 5.0
+emission_sphere_radius = 20.0
 gravity = Vector3(0, 0, 0)
 scale_min = 0.0
 scale_max = 0.0
-color = Color(0, 0.85147274, 0.85147274, 1)
+color = Color(0, 0.56078434, 0.8509804, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tajl"]
-size = Vector2(20, 10)
+[sub_resource type="SpriteFrames" id="SpriteFrames_7tajl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kehkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pkl8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7jt2a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nxyys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kg0cg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_h4ky4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilact"]
+size = Vector2(49, 20)
 
 [node name="bullet" type="Area2D" unique_id=1586427522]
 collision_layer = 3
@@ -22,23 +54,23 @@ collision_mask = 3
 script = ExtResource("1_78c8h")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1498749486]
+amount = 5
 texture = ExtResource("2_2kyv7")
 lifetime = 0.2
 process_material = SubResource("ParticleProcessMaterial_7tajl")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=13714617]
-offset_left = -10.0
-offset_top = -5.0
-offset_right = 10.0
-offset_bottom = 5.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513483045]
-shape = SubResource("RectangleShape2D_7tajl")
-
 [node name="despawn_timer" type="Timer" parent="." unique_id=347281900]
-wait_time = 4.0
 one_shot = true
 autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1877544232]
+position = Vector2(-4.9999995, 3.9999998)
+scale = Vector2(0.12890625, 0.12890625)
+sprite_frames = SubResource("SpriteFrames_7tajl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513483045]
+position = Vector2(14.5, 0)
+shape = SubResource("RectangleShape2D_ilact")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

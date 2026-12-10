@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c88xk2adk6i1d"]
+
+[ext_resource type="FontFile" uid="uid://drd13cl837g0o" path="res://assets/fonts/MicoFont-Regular.ttf" id="1_dk3x5"]
+
+[resource]
+default_font = ExtResource("1_dk3x5")
+default_font_size = 70

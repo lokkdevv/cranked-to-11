@@ -1,115 +1,24 @@
 [gd_scene format=3 uid="uid://v1sifriw143k"]
 
-[ext_resource type="Script" uid="uid://b8gma2kot5xn0" path="res://scripts/game.gd" id="1_kelw5"]
+[ext_resource type="Script" uid="uid://b8gma2kot5xn0" path="res://scenes/game/game.gd" id="1_kelw5"]
 [ext_resource type="PackedScene" uid="uid://dbmeg6pnxpo4f" path="res://scenes/ui/ui.tscn" id="1_sul5r"]
 [ext_resource type="PackedScene" uid="uid://cimj7s1yig5a4" path="res://entities/player/player.tscn" id="2_7h61r"]
-[ext_resource type="PackedScene" uid="uid://btpbd4vb1pcsd" path="res://entities/bullet/bullet.tscn" id="3_0sr1o"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tajl"]
-size = Vector2(1770, 99)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h61r"]
-size = Vector2(218, 47)
+[ext_resource type="PackedScene" uid="uid://bj3uu5cwlkoon" path="res://scenes/tutorial_level/tutorial_level.tscn" id="4_kelw5"]
 
 [node name="game" type="Node2D" unique_id=1914725351]
 script = ExtResource("1_kelw5")
 
 [node name="ui" parent="." unique_id=719491211 instance=ExtResource("1_sul5r")]
-visible = false
+unique_name_in_owner = true
 
 [node name="player" parent="." unique_id=1944000812 instance=ExtResource("2_7h61r")]
-position = Vector2(728, 744)
+unique_name_in_owner = true
+position = Vector2(1, -42)
 
-[node name="floor" type="StaticBody2D" parent="." unique_id=685289238]
-collision_layer = 3
-collision_mask = 3
+[node name="tutorial_level" parent="." unique_id=1086040385 instance=ExtResource("4_kelw5")]
+unique_name_in_owner = true
 
-[node name="ColorRect" type="ColorRect" parent="floor" unique_id=2029443241]
-offset_left = 73.0
-offset_top = 842.0
-offset_right = 1843.0
-offset_bottom = 941.0
-color = Color(0.08483293, 0.38903213, 0.4585504, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=743254110]
-position = Vector2(958, 891.5)
-shape = SubResource("RectangleShape2D_7tajl")
-
-[node name="platform" type="StaticBody2D" parent="." unique_id=1795040797]
-position = Vector2(-102, 144)
-
-[node name="ColorRect" type="ColorRect" parent="platform" unique_id=1515781699]
-offset_left = 997.0
-offset_top = 517.0
-offset_right = 1215.0
-offset_bottom = 564.0
-color = Color(0.28024164, 0.31638634, 0.60624796, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=684410974]
-position = Vector2(1106, 540.5)
-shape = SubResource("RectangleShape2D_7h61r")
-
-[node name="platform2" type="StaticBody2D" parent="." unique_id=1668852868]
-position = Vector2(303, 141)
-
-[node name="ColorRect" type="ColorRect" parent="platform2" unique_id=1072718348]
-offset_left = 997.0
-offset_top = 517.0
-offset_right = 1215.0
-offset_bottom = 564.0
-color = Color(0.28024164, 0.31638634, 0.60624796, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform2" unique_id=1397532420]
-position = Vector2(1106, 540.5)
-shape = SubResource("RectangleShape2D_7h61r")
-
-[node name="platform3" type="StaticBody2D" parent="." unique_id=1816052114]
-position = Vector2(580, 263)
-
-[node name="ColorRect" type="ColorRect" parent="platform3" unique_id=432731072]
-offset_left = 997.0
-offset_top = 517.0
-offset_right = 1215.0
-offset_bottom = 564.0
-color = Color(0.28024164, 0.31638634, 0.60624796, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform3" unique_id=1649365919]
-position = Vector2(1106, 540.5)
-shape = SubResource("RectangleShape2D_7h61r")
-
-[node name="platform4" type="StaticBody2D" parent="." unique_id=263599895]
-position = Vector2(-376, 48)
-
-[node name="ColorRect" type="ColorRect" parent="platform4" unique_id=474530701]
-offset_left = 997.0
-offset_top = 517.0
-offset_right = 1215.0
-offset_bottom = 564.0
-color = Color(0.28024164, 0.31638634, 0.60624796, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform4" unique_id=1511653038]
-position = Vector2(1106, 540.5)
-shape = SubResource("RectangleShape2D_7h61r")
-
-[node name="platform5" type="StaticBody2D" parent="." unique_id=517247925]
-position = Vector2(-672, -48)
-
-[node name="ColorRect" type="ColorRect" parent="platform5" unique_id=216243080]
-offset_left = 997.0
-offset_top = 517.0
-offset_right = 1215.0
-offset_bottom = 564.0
-color = Color(0.28024164, 0.31638634, 0.60624796, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform5" unique_id=282543808]
-position = Vector2(1106, 540.5)
-shape = SubResource("RectangleShape2D_7h61r")
-
-[node name="bullet" parent="." unique_id=1586427522 instance=ExtResource("3_0sr1o")]
-position = Vector2(403, 618)
-
-[node name="Timer" type="Timer" parent="." unique_id=1244338849]
-wait_time = 5.0
-autostart = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="camera" type="Camera2D" parent="." unique_id=563477712]
+unique_name_in_owner = true
+position = Vector2(116, -345)
+position_smoothing_enabled = true

@@ -20,3 +20,12 @@ offset_bottom = 20.0
 shape = SubResource("RectangleShape2D_7tajl")
 
 [node name="cayote_timer" type="Timer" parent="." unique_id=1667945148]
+
+[node name="ground_check" type="RayCast2D" parent="." unique_id=431720884]
+target_position = Vector2(0, 26)
+
+[node name="shoot_interval_timer" type="Timer" parent="." unique_id=1620495665]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="shoot_interval_timer" to="." method="_on_shoot_interval_timeout"]
