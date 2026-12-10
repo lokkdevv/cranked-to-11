@@ -1,29 +1,38 @@
 extends Node2D
 
+const MAIN_MENU      = preload("uid://bigqk6f80mpv0")
 const TUTORIAL_LEVEL = preload("uid://bj3uu5cwlkoon")
-const MAIN_LEVEL = preload("uid://cnxn4is8n46xy")
+const MAIN_LEVEL     = preload("uid://cnxn4is8n46xy")
+const BOSS_LEVEL     = preload("uid://cvspn3s0gs32g")
 
 
+@onready var ui: CanvasLayer = %ui
 @onready var player: CharacterBody2D = %player
 @onready var camera: Camera2D = %camera
 @onready var player_health: int = player.health
+
+var current_stage
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"): 
 		get_tree().quit()
 	
-	if event.is_action_pressed("2"):
+	if event.is_action_pressed("1"):
 		restart()
-		var tutorial_level: Node2D = TUTORIAL_LEVEL.instantiate()
-		tutorial_level.global_position = Vector2.ZERO
-		add_child(tutorial_level)
-	if event.is_action_pressed("3"):
+		change_stage(MAIN_MENU)
+	elif event.is_action_pressed("2"):
 		restart()
-		var main_level: Node2D = MAIN_LEVEL.instantiate()
-		main_level.global_position = Vector2.ZERO
-		add_child(main_level)
+		change_stage(TUTORIAL_LEVEL)
+	elif event.is_action_pressed("3"):
+		restart()
+		change_stage(MAIN_LEVEL)
+	elif event.is_action_pressed("4"):
+		restart()
+		change_stage(BOSS_LEVEL)
 
 func _process(_delta: float) -> void:
+	if current_stage == MAIN_MENU:
+		return
 	player_health = player.health
 	camera.global_position.x = player.global_position.x
 
@@ -33,3 +42,18 @@ func restart():
 	for child in get_children():
 		if child.is_in_group("stage"):
 			child.queue_free()
+
+func change_stage(new_stage):
+	if new_stage == MAIN_MENU:
+		player.visible = false
+		camera.visible = false
+		ui.visible = false
+	else:
+		player.visible = true
+		camera.visible = true
+		ui.visible = true
+	
+	var stage = new_stage.instantiate()
+	stage.global_position = Vector2.ZERO
+	add_child(stage)
+	current_stage = new_stage

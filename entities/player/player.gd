@@ -39,9 +39,9 @@ func _process(_delta: float) -> void:
 		health = 0
 	elif health > max_health:
 		health = max_health
-	if Input.is_action_just_pressed("1"):
+	if Input.is_action_just_pressed("ui_down"):
 		health-=1
-	if Input.is_action_just_pressed("4"):
+	if Input.is_action_just_pressed("ui_up"):
 		health+=1
 
 func _physics_process(delta: float) -> void:

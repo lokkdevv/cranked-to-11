@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bigqk6f80mpv0"]
+
+[ext_resource type="Script" uid="uid://cta2rpna1oi1q" path="res://scenes/main_menu/main_menu.gd" id="1_fsom3"]
+
+[node name="main_menu" type="Control" unique_id=1184832683 groups=["stage"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fsom3")
