@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://8tt4ua8i26qd"]
+
+[ext_resource type="Script" path="res://scripts/rain_cloud.gd" id="1_4tsdk"]
+[ext_resource type="Texture2D" path="res://assets/Enemys/Cloud 2.png" id="1_7ebgs"]
+[ext_resource type="Texture2D" path="res://assets/Enemys/Cloud.png" id="2_4tsdk"]
+[ext_resource type="Texture2D" path="res://assets/Enemys/Cloud 3.png" id="3_cwf54"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxkha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7ebgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4tsdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cwf54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4tsdk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 0.75
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ebgs"]
+radius = 66.913734
+height = 182.09077
+
+[sub_resource type="Animation" id="Animation_4tsdk"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cwf54"]
+resource_name = "tilt"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6333337, 2.7000003, 4.8333335, 7.266667, 7.3666673, 10.333332),
+"transitions": PackedFloat32Array(0.7320429, 0.73204315, 1.2311447, 0.7071069, 0.5743501, 1.5157169, 0.4204482),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(160, 0), Vector2(160, 0), Vector2(0, 0), Vector2(-160, 1.1920929e-07), Vector2(-160, 1.1920929e-07), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6547494, 3.0666666, 4.8, 8.733334, 10.333332),
+"transitions": PackedFloat32Array(1.3195081, 1.6817931, 1.2311445, 1.2311445, 2.7320802, 0.6597539),
+"update": 0,
+"values": [0.0, 0.15707963267948966, 0.034906585, -0.2443461, 0.10471975511965978, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 2.7, 2.7666667, 4.766667, 4.9, 7.664932, 7.8, 10.333333),
+"transitions": PackedFloat32Array(0.6372803, 1.319508, 0.6830202, 1.4640859, 0.6372803, 1.3195081, 0.70710677, 1.5157168, 0.65975386),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.95, 0.95), Vector2(0.95, 0.95), Vector2(0.75, 0.75), Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dxkha"]
+_data = {
+&"RESET": SubResource("Animation_4tsdk"),
+&"tilt": SubResource("Animation_cwf54")
+}
+
+[node name="rain_cloud" type="Node2D" unique_id=507039089]
+
+[node name="Node2D" type="CharacterBody2D" parent="." unique_id=1713248699]
+script = ExtResource("1_4tsdk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1173530171]
+position = Vector2(-16, 16)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_dxkha")
+autoplay = "default"
+frame_progress = 0.7529895
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D" unique_id=1911412412]
+rotation = 1.5574166
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_7ebgs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=814586106]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_dxkha")
+autoplay = &"tilt"

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dbmeg6pnxpo4f" path="res://scenes/ui/ui.tscn" id="1_sul5r"]
 [ext_resource type="PackedScene" uid="uid://cimj7s1yig5a4" path="res://entities/player/player.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://bj3uu5cwlkoon" path="res://scenes/tutorial_level/tutorial_level.tscn" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://c4bt0ctdiysha" path="res://scenes/shotgun.tscn" id="5_lfrn8"]
 
 [node name="game" type="Node2D" unique_id=1914725351]
 script = ExtResource("1_kelw5")
@@ -22,3 +23,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 position = Vector2(116, -345)
 position_smoothing_enabled = true
+
+[node name="shotgun" parent="." unique_id=312444810 instance=ExtResource("5_lfrn8")]
+position = Vector2(1240, -192)

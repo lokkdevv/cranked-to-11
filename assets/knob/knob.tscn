@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dswugswssyj84"]
+
+[ext_resource type="Texture2D" uid="uid://b8hagnnu08f4q" path="res://assets/knob/Knob.png" id="1_mnx5d"]
+[ext_resource type="Script" uid="uid://dwnukj46jnrt3" path="res://assets/knob/knob.gd" id="1_xg3ip"]
+[ext_resource type="Texture2D" uid="uid://r111nvxp5i11" path="res://assets/knob/Number knob thing 11.png" id="3_y51l1"]
+[ext_resource type="Texture2D" uid="uid://bb43gjtthaxdj" path="res://assets/knob/Number knob thing.png" id="4_0drt5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2lhar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_y51l1")
+}],
+"loop": 1,
+"name": &"11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0drt5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kbj4g"]
+radius = 16.998816
+height = 130.98
+
+[node name="knob" type="Node2D" unique_id=2115133821]
+script = ExtResource("1_xg3ip")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2010851189]
+position = Vector2(50.999996, 0.99999994)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_2lhar")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=61132429]
+
+[node name="knob" type="Sprite2D" parent="Node2D" unique_id=1638942441]
+position = Vector2(48, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_mnx5d")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1769161876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1141773457]
+position = Vector2(72, 8.999999)
+rotation = 1.6894788
+shape = SubResource("CapsuleShape2D_kbj4g")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

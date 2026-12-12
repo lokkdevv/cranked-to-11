@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://4rsmuk8fn0c0"]
+
+[ext_resource type="Texture2D" uid="uid://p4g7kuhsy7qf" path="res://assets/Enemys/boss stuff/Spatula .png" id="1_eq7kb"]
+[ext_resource type="Script" uid="uid://6vu28xoq15tu" path="res://scenes/boss_level/character_body_2d.gd" id="1_tcx7k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2lhar"]
+radius = 23.999996
+height = 208.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j2tgv"]
+radius = 16.0
+height = 176.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kbj4g"]
+height = 192.0
+
+[sub_resource type="Animation" id="Animation_tcx7k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("spatula_thing:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tg01o"]
+resource_name = "smack"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("spatula_thing:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.0666667, 1.9333333, 2.0666666, 2.9666667, 3.1, 4.0333333, 4.1666665, 5.4666667, 5.5333333, 6),
+"transitions": PackedFloat32Array(0.6155722, 0.5176323, 1.1486984, 0.7320429, 1.5157168, 0.78458405, 1.1892071, 0.57434916, 1.3195081, 0.5547847, 1.4640859, 1.866066),
+"update": 0,
+"values": [0.0, 0.47472957, 0.47472957, 0.0, 0.0, 0.47472957, 0.47472957, 0.0, 0.0, 1.3823007, 1.3823007, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_df1q1"]
+_data = {
+&"RESET": SubResource("Animation_tcx7k"),
+&"smack": SubResource("Animation_tg01o")
+}
+
+[node name="spatulla" type="Node2D" unique_id=57115738]
+
+[node name="spatula_thing" type="CharacterBody2D" parent="." unique_id=535986793]
+script = ExtResource("1_tcx7k")
+
+[node name="Sprite2D" type="Sprite2D" parent="spatula_thing" unique_id=198208736]
+position = Vector2(-80, 312)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_eq7kb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="spatula_thing" unique_id=2074901125]
+position = Vector2(-240, 32.000004)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2lhar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spatula_thing" unique_id=1439536570]
+position = Vector2(-24, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_j2tgv")
+
+[node name="Area2D" type="Area2D" parent="spatula_thing" unique_id=1672809364]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spatula_thing/Area2D" unique_id=1228331664]
+position = Vector2(-240, 64)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_kbj4g")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1591911232]
+libraries/ = SubResource("AnimationLibrary_df1q1")
+
+[node name="attack_timer" type="Timer" parent="." unique_id=2014977795]
+
+[node name="go_away_timer" type="Timer" parent="." unique_id=1489556287]
+wait_time = 20.0
+
+[connection signal="body_entered" from="spatula_thing/Area2D" to="spatula_thing" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="attack_timer" to="spatula_thing" method="_on_attack_timer_timeout"]

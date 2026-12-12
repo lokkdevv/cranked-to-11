@@ -32,6 +32,10 @@ const JUMP_FORCE: float   = -900.0
 const MAX_VELOCITY: float = 350.0
 
 func _process(_delta: float) -> void:
+	Global.player_pos = global_position
+	Global.player_rotation = rotation
+	
+	
 	if Input.is_action_pressed("shoot") and can_shoot:
 		shoot()
 	
@@ -132,11 +136,11 @@ func change_state(new_state: player_state):
 	state = new_state
 
 
-func take_damage(damage):
+func player_damage(damage):
 	health -= damage
 	
 	if health <= 0:
-		queue_free()
+		queue_free() # pls replace need to die here
 
 
 func _on_shoot_interval_timeout() -> void:

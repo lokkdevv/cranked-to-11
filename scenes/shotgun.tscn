@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c4bt0ctdiysha"]
+
+[ext_resource type="Script" uid="uid://dg3ytxgdsossa" path="res://scenes/shotgun.gd" id="1_gnj2g"]
+[ext_resource type="Texture2D" uid="uid://cfa04lma0svr4" path="res://assets/Shotgun.png" id="1_voyse"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2lhar"]
+radius = 1.4142135
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kbj4g"]
+radius = 43.011627
+
+[node name="shotgun" type="CharacterBody2D" unique_id=312444810]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_gnj2g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135027746]
+shape = SubResource("CircleShape2D_2lhar")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=169382371]
+position = Vector2(72.99999, 25.000002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_voyse")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=51066835]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=852178411]
+position = Vector2(20, -1)
+shape = SubResource("CircleShape2D_kbj4g")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
