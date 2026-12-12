@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
+
 @onready var shoot_interval_timer: Timer = $shoot_interval_timer
 @onready var cayote_timer: Timer = $cayote_timer
 @onready var ground_check: RayCast2D = $ground_check
@@ -94,6 +97,8 @@ func _handle_gravity(delta: float):
 		velocity.y += _get_gravity() * delta
 
 func idle_state(delta: float):
+	animation_player.play("idle")
+	
 	if direction != 0:
 		change_state(player_state.MOVE)
 	
@@ -139,13 +144,12 @@ func change_state(new_state: player_state):
 
 
 func player_damage(damage):
+	get_tree().current_scene.shake_camera()
+	
 	health -= damage
 	
 	if health <= 0:
 		queue_free() # pls replace need to die here
-
-
-
 
 
 func _on_shoot_interval_timeout() -> void:

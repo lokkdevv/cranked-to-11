@@ -17,5 +17,5 @@ func _on_despawn_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.has_method("take_damage"):
-		body.take_damage(DAMAGE)
+	if body.has_method("player_damage"):
+		body.player_damage(DAMAGE)

@@ -5,7 +5,6 @@ const TUTORIAL_LEVEL = preload("uid://bj3uu5cwlkoon")
 const MAIN_LEVEL     = preload("uid://cnxn4is8n46xy")
 const BOSS_LEVEL     = preload("uid://cvspn3s0gs32g")
 
-
 @onready var ui: CanvasLayer = %ui
 @onready var player: CharacterBody2D = %player
 @onready var camera: Camera2D = %camera

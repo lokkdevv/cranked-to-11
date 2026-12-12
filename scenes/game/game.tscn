@@ -20,7 +20,9 @@ unique_name_in_owner = true
 position = Vector2(116, -345)
 position_smoothing_enabled = true
 
-
 [node name="shotgun" parent="." unique_id=312444810 instance=ExtResource("5_lfrn8")]
 position = Vector2(1240, -192)
 
+[node name="player" parent="." unique_id=1944000812 instance=ExtResource("2_7h61r")]
+unique_name_in_owner = true
+position = Vector2(-9, -177)
