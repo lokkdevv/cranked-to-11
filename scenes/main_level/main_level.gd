@@ -6,7 +6,7 @@ const rain_cloud = preload("uid://cda4um7cbm4d")
 
 func _ready() -> void:
 	pass
-	
+
 
 func process(_delta: float) -> void:
 	pass

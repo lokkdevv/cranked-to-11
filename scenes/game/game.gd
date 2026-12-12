@@ -11,6 +11,9 @@ const BOSS_LEVEL     = preload("uid://cvspn3s0gs32g")
 @onready var camera: Camera2D = %camera
 @onready var player_health: int = player.health
 
+var camera_shake_strength: float = 5.0
+var camera_shake_duration: float = 0.2
+
 var current_stage
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -34,10 +37,13 @@ func _process(_delta: float) -> void:
 	if current_stage == MAIN_MENU:
 		return
 	player_health = player.health
-	camera.global_position.x = player.global_position.x
+	if current_stage != BOSS_LEVEL:
+		camera.global_position.x = player.global_position.x
+	else:
+		camera.global_position.x = 0
 
 func restart():
-	player.global_position = Vector2.ZERO
+	player.global_position = Vector2(0, -150)
 	player.health = player.max_health
 	for child in get_children():
 		if child.is_in_group("stage"):
@@ -57,3 +63,16 @@ func change_stage(new_stage):
 	stage.global_position = Vector2.ZERO
 	add_child(stage)
 	current_stage = new_stage
+
+
+func shake_camera():
+	var tween = create_tween()
+	tween.tween_method(
+		func(value): camera.offset = Vector2(
+			randf_range(-value, value),
+			randf_range(-value, value)
+			),
+		camera_shake_strength,
+		0.0,
+		camera_shake_duration
+	)
