@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://5uoh7fm0a8gy"]
+
+[ext_resource type="Script" uid="uid://dmdpbxw5c744b" path="res://scenes/boss_level/fire_ball.gd" id="1_6o2uf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tajl"]
+radius = 64.0
+
+[node name="fire_ball" type="Area2D" unique_id=108111184]
+script = ExtResource("1_6o2uf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1974547473]
+shape = SubResource("CircleShape2D_7tajl")
+
+[node name="despawn_timer" type="Timer" parent="." unique_id=1584973815]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=234857633]
+color = Color(1, 0.30588236, 1, 1)
+polygon = PackedVector2Array(-66, 1, -57, -32, -27, -58, -2, -64, 30, -56, 51, -37, 62, -14, 62, 17, 48, 41, 25, 58, -2, 64, -29, 57, -49, 41, -59, 23)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

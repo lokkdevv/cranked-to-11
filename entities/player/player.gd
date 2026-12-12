@@ -28,7 +28,7 @@ const AIR_FRICTION: float = 10.0
 const ACCELERATION: float = 200.0
 const GRAVITY: float      = 3000.0
 const FALL_GRAVITY: float = 3500.0
-const JUMP_FORCE: float   = -900.0
+const JUMP_FORCE: float   = -1000.0
 const MAX_VELOCITY: float = 350.0
 
 func _process(_delta: float) -> void:
@@ -39,14 +39,15 @@ func _process(_delta: float) -> void:
 	if Input.is_action_pressed("shoot") and can_shoot:
 		shoot()
 	
-	if health < 0:
-		health = 0
-	elif health > max_health:
-		health = max_health
 	if Input.is_action_just_pressed("ui_down"):
 		health-=1
 	if Input.is_action_just_pressed("ui_up"):
 		health+=1
+	
+	if health < 0:
+		health = 0
+	elif health > max_health:
+		health = max_health
 
 func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("left", "right")
@@ -136,11 +137,15 @@ func change_state(new_state: player_state):
 	state = new_state
 
 
+
 func player_damage(damage):
 	health -= damage
 	
 	if health <= 0:
 		queue_free() # pls replace need to die here
+
+
+
 
 
 func _on_shoot_interval_timeout() -> void:
