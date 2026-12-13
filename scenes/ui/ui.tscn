@@ -229,7 +229,6 @@ script = ExtResource("1_uegxj")
 
 [node name="death_screen" type="Control" parent="." unique_id=2000405110]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -238,6 +237,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="background" type="ColorRect" parent="death_screen" unique_id=1364800897]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -247,117 +247,144 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="0" type="Sprite2D" parent="death_screen" unique_id=1937284725]
+visible = false
 position = Vector2(1554, 355)
 texture = ExtResource("1_jcn1r")
 
 [node name="1" type="Sprite2D" parent="death_screen" unique_id=1827422628]
+visible = false
 position = Vector2(1229, 700)
 texture = ExtResource("2_uegxj")
 
 [node name="2" type="Sprite2D" parent="death_screen" unique_id=695127552]
+visible = false
 position = Vector2(889, 490)
 texture = ExtResource("6_swkix")
 
 [node name="3" type="Sprite2D" parent="death_screen" unique_id=1503794750]
+visible = false
 position = Vector2(1800, 975)
 texture = ExtResource("7_hc5d0")
 
 [node name="4" type="Sprite2D" parent="death_screen" unique_id=2099518869]
+visible = false
 position = Vector2(1528, 934)
 texture = ExtResource("7_hc5d0")
 
 [node name="5" type="Sprite2D" parent="death_screen" unique_id=900972286]
+visible = false
 position = Vector2(1214, 918)
 texture = ExtResource("7_hc5d0")
 
 [node name="6" type="Sprite2D" parent="death_screen" unique_id=410291551]
+visible = false
 position = Vector2(560, 773)
 texture = ExtResource("8_n3vwu")
 
 [node name="7" type="Sprite2D" parent="death_screen" unique_id=1325203499]
+visible = false
 position = Vector2(453, 503)
 texture = ExtResource("3_y220t")
 
 [node name="8" type="Sprite2D" parent="death_screen" unique_id=324689720]
+visible = false
 position = Vector2(673, 187)
 texture = ExtResource("3_y220t")
 
 [node name="9" type="Sprite2D" parent="death_screen" unique_id=561143013]
+visible = false
 position = Vector2(912, 459)
 texture = ExtResource("3_y220t")
 
 [node name="10" type="Sprite2D" parent="death_screen" unique_id=1963426454]
+visible = false
 position = Vector2(1125, 179)
 texture = ExtResource("3_y220t")
 
 [node name="11" type="Sprite2D" parent="death_screen" unique_id=1049121679]
+visible = false
 position = Vector2(983, 970)
 rotation = 4.2324233
 texture = ExtResource("5_hl07w")
 
 [node name="12" type="Sprite2D" parent="death_screen" unique_id=1284739826]
+visible = false
 position = Vector2(859, 965)
 rotation = 4.2324233
 texture = ExtResource("5_hl07w")
 
 [node name="13" type="Sprite2D" parent="death_screen" unique_id=570092002]
+visible = false
 position = Vector2(750, 978)
 rotation = 4.2324233
 texture = ExtResource("5_hl07w")
 
 [node name="14" type="Sprite2D" parent="death_screen" unique_id=45821557]
+visible = false
 position = Vector2(636, 978.00006)
 rotation = 4.2324233
 texture = ExtResource("5_hl07w")
 
 [node name="15" type="Sprite2D" parent="death_screen" unique_id=959416358]
+visible = false
 position = Vector2(418, 949)
 texture = ExtResource("7_hc5d0")
 
 [node name="16" type="Sprite2D" parent="death_screen" unique_id=366288024]
+visible = false
 position = Vector2(128, 957)
 texture = ExtResource("7_hc5d0")
 
 [node name="17" type="Sprite2D" parent="death_screen" unique_id=464943117]
+visible = false
 position = Vector2(135, 521)
 texture = ExtResource("2_uegxj")
 
 [node name="18" type="Sprite2D" parent="death_screen" unique_id=483669742]
+visible = false
 position = Vector2(148, 220)
 texture = ExtResource("2_uegxj")
 
 [node name="19" type="Sprite2D" parent="death_screen" unique_id=196531194]
+visible = false
 position = Vector2(177, 13)
 texture = ExtResource("2_uegxj")
 
 [node name="20" type="Sprite2D" parent="death_screen" unique_id=73393829]
+visible = false
 position = Vector2(417, 35.99997)
 rotation = -3.1084313
 texture = ExtResource("4_4kltc")
 
 [node name="21" type="Sprite2D" parent="death_screen" unique_id=1586243701]
+visible = false
 position = Vector2(389, 119)
 rotation = -3.1084313
 texture = ExtResource("4_4kltc")
 
 [node name="22" type="Sprite2D" parent="death_screen" unique_id=678332813]
+visible = false
 position = Vector2(371, 215)
 rotation = -3.1084313
 texture = ExtResource("4_4kltc")
 
 [node name="23" type="Sprite2D" parent="death_screen" unique_id=1664087781]
+visible = false
 position = Vector2(1232, 482)
 texture = ExtResource("1_jcn1r")
 
 [node name="24" type="Sprite2D" parent="death_screen" unique_id=1420805870]
+visible = false
 position = Vector2(1528, 576)
 texture = ExtResource("1_jcn1r")
 
 [node name="25" type="Sprite2D" parent="death_screen" unique_id=578281723]
+visible = false
 position = Vector2(1414, 148)
 texture = ExtResource("1_jcn1r")
 
 [node name="26" type="Sprite2D" parent="death_screen" unique_id=1397784734]
+visible = false
 position = Vector2(1725, 422)
 rotation = 1.5707964
 texture = ExtResource("8_n3vwu")
@@ -456,30 +483,42 @@ offset_right = 404.0
 offset_bottom = 396.0
 texture = ExtResource("16_ygedu")
 
-[node name="health" type="HBoxContainer" parent="ui" unique_id=1519098610]
-layout_mode = 0
+[node name="health" type="Control" parent="ui" unique_id=1903373481]
+anchors_preset = 0
 offset_left = 78.99999
 offset_top = 16.999998
 offset_right = 923.0
 offset_bottom = 273.0
 scale = Vector2(0.4, 0.4)
-theme_override_constants/separation = -60
 
 [node name="empty_heart_1" type="TextureRect" parent="ui/health" unique_id=13711617]
-layout_mode = 2
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 256.0
 texture = ExtResource("13_0i47d")
 
 [node name="empty_heart_2" type="TextureRect" parent="ui/health" unique_id=2009198592]
-layout_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_right = 452.0
+offset_bottom = 256.0
 texture = ExtResource("13_0i47d")
 
 [node name="full_heart_1" type="TextureRect" parent="ui/health" unique_id=686448869]
-layout_mode = 2
+layout_mode = 0
+offset_left = 2.500061
+offset_top = -2.499995
+offset_right = 258.50006
+offset_bottom = 253.5
 texture = ExtResource("14_mgwkc")
 stretch_mode = 4
 
 [node name="full_heart_2" type="TextureRect" parent="ui/health" unique_id=33006396]
-layout_mode = 2
+layout_mode = 0
+offset_left = 198.50006
+offset_top = -2.499995
+offset_right = 454.50006
+offset_bottom = 253.5
 texture = ExtResource("14_mgwkc")
 stretch_mode = 4
 

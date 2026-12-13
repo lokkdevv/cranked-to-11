@@ -13,29 +13,47 @@ const BOSS_LEVEL     = preload("uid://cvspn3s0gs32g")
 var camera_shake_strength: float = 5.0
 var camera_shake_duration: float = 0.2
 
-var current_stage
+var current_stage = TUTORIAL_LEVEL
+
+func _ready() -> void:
+	
+	$player/AudioStreamPlayer2D.play()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"): 
 		get_tree().quit()
 	
 	if event.is_action_pressed("1"):
-		restart()
-		change_stage(MAIN_MENU)
+		pass
+		#restart()
+		#change_stage(MAIN_MENU)
 	elif event.is_action_pressed("2"):
-		restart()
-		change_stage(TUTORIAL_LEVEL)
+		pass
+		#restart()
+		#change_stage(TUTORIAL_LEVEL)
+		#$player/AudioStreamPlayer2D.play()
 	elif event.is_action_pressed("3"):
-		restart()
-		change_stage(MAIN_LEVEL)
-	elif event.is_action_pressed("4"):
+		if current_stage == TUTORIAL_LEVEL:
+			restart()
+			change_stage(MAIN_LEVEL)
+		
+	elif event.is_action_pressed("u"):
+		pass
 		restart()
 		change_stage(BOSS_LEVEL)
 
+
+
 func _process(_delta: float) -> void:
+	Global.game_oh = self
+	
+	if current_stage == BOSS_LEVEL:
+		$player/AudioStreamPlayer2D.stop()
+	
+	
 	if current_stage == MAIN_MENU:
 		return
-	player_health = player.health
+		player_health = player.health
 	if current_stage != BOSS_LEVEL:
 		camera.global_position.x = player.global_position.x
 	else:
@@ -75,3 +93,7 @@ func shake_camera():
 		0.0,
 		camera_shake_duration
 	)
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	$player/AudioStreamPlayer2D.play()

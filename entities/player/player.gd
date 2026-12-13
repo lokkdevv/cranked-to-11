@@ -35,9 +35,9 @@ const JUMP_FORCE: float   = -1000.0
 const MAX_VELOCITY: float = 350.0
 
 func _process(_delta: float) -> void:
-	Global.player_pos = global_position
+	Global.player_pos = position
 	Global.player_rotation = rotation
-	
+	Global.player_health = health
 	
 	if Input.is_action_pressed("shoot") and can_shoot:
 		shoot()
@@ -143,13 +143,26 @@ func change_state(new_state: player_state):
 
 
 
+const ui = preload("uid://dbmeg6pnxpo4f")
 func player_damage(damage):
+	
 	get_tree().current_scene.shake_camera()
 	
 	health -= damage
 	
 	if health <= 0:
-		queue_free() # pls replace need to die here
+		
+		pass
+		#var new_ui = ui.instantiate()
+		#
+		#add_child(new_ui)
+		#await get_tree().create_timer(.1).timeout
+		#await new_ui.show_art()
+		#
+		#get_tree().paused = false
+		#get_tree().reload_current_scene()
+		
+
 
 
 func _on_shoot_interval_timeout() -> void:

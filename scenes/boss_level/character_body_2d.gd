@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 	
 	
 	if follow_player == true:
-		$"..".position = Vector2(Global.player_pos.x,Global.player_pos.y - randf_range(-1, 10) + 80)
+		$"..".position = Vector2(Global.player_pos.x - 80 , Global.player_pos.y - randf_range(-1, 10) + 80)
 	
 	
 	move_and_slide()

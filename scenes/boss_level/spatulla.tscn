@@ -54,6 +54,8 @@ _data = {
 [node name="spatulla" type="Node2D" unique_id=57115738]
 
 [node name="spatula_thing" type="CharacterBody2D" parent="." unique_id=535986793]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_tcx7k")
 
 [node name="Sprite2D" type="Sprite2D" parent="spatula_thing" unique_id=198208736]

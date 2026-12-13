@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://c2hcyw251mtqo" path="res://scenes/boss_level/boss_level.gd" id="1_jrsnx"]
 [ext_resource type="Texture2D" uid="uid://dbyy7n3e4q33u" path="res://assets/backgrounds/boss_background.png" id="3_gv0vn"]
 [ext_resource type="Texture2D" uid="uid://4won1evu3jv1" path="res://assets/white_circle.png" id="3_wpesh"]
+[ext_resource type="PackedScene" uid="uid://j8kc0n6jtnk0" path="res://scenes/boss_level/fire_boss.tscn" id="4_qel55"]
 [ext_resource type="Theme" uid="uid://c88xk2adk6i1d" path="res://theme_01.tres" id="5_qel55"]
+[ext_resource type="PackedScene" uid="uid://c3e1nch08rj5w" path="res://scenes/boss_level/blue_fire_platform.tscn" id="6_kqhaj"]
+[ext_resource type="AudioStream" uid="uid://cx8adye138d0o" path="res://scenes/boss_level/Bullet Hell Boss.wav" id="7_vt16j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7tajl"]
 
@@ -53,13 +56,17 @@ texture_scale = 0.2
 [node name="round_1" type="Node" parent="." unique_id=2117956989]
 
 [node name="rest_timer" type="Timer" parent="round_1" unique_id=1655350671]
-wait_time = 2.0
+wait_time = 5.0
 one_shot = true
 
 [node name="spawn_interval" type="Timer" parent="round_1" unique_id=2130067582]
 autostart = true
 
+[node name="Fire_Boss" parent="." unique_id=789396965 instance=ExtResource("4_qel55")]
+position = Vector2(672, -392)
+
 [node name="boss" type="CharacterBody2D" parent="." unique_id=555970894]
+visible = false
 
 [node name="rect" type="ColorRect" parent="boss" unique_id=195764512]
 offset_left = 423.0
@@ -73,6 +80,7 @@ position = Vector2(671.5, -318.5)
 shape = SubResource("RectangleShape2D_7tajl")
 
 [node name="health" type="Label" parent="." unique_id=493606680]
+visible = false
 offset_left = -127.0
 offset_top = -349.0
 offset_right = -24.0
@@ -80,5 +88,37 @@ offset_bottom = -272.0
 theme = ExtResource("5_qel55")
 text = "123"
 
+[node name="Node2D" type="Node2D" parent="." unique_id=1728863360]
+position = Vector2(-248, -96)
+scale = Vector2(0.5, 0.5)
+
+[node name="blue_fire_platform" parent="Node2D" unique_id=575549571 instance=ExtResource("6_kqhaj")]
+scale = Vector2(1, 1)
+
+[node name="blue_fire_platform2" parent="Node2D" unique_id=1037535561 instance=ExtResource("6_kqhaj")]
+position = Vector2(-144, -288)
+scale = Vector2(1, 1)
+
+[node name="blue_fire_platform3" parent="Node2D" unique_id=160757229 instance=ExtResource("6_kqhaj")]
+position = Vector2(-560, -528)
+scale = Vector2(1, 1)
+
+[node name="blue_fire_platform4" parent="Node2D" unique_id=2045800894 instance=ExtResource("6_kqhaj")]
+position = Vector2(-288, -784)
+scale = Vector2(1, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=688759541]
+stream = ExtResource("7_vt16j")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=750555147]
+visible = false
+offset_left = -240.0
+offset_top = -400.0
+offset_right = 144.0
+offset_bottom = -323.0
+theme = ExtResource("5_qel55")
+text = "you win !!!!!"
+
 [connection signal="timeout" from="round_1/rest_timer" to="." method="_on_rest_timer_timeout"]
 [connection signal="timeout" from="round_1/spawn_interval" to="." method="_on_spawn_interval_timeout"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

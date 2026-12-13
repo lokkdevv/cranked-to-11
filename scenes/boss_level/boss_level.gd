@@ -23,6 +23,10 @@ var balls_spawned: int = 0
 
 func _ready() -> void:
 	pass
+	await get_tree().create_timer(.5).timeout
+	$AudioStreamPlayer2D.play()
+	$RichTextLabel.hide()
+
 
 func _process(_delta: float) -> void:
 	label.text = str(boss_health)
@@ -33,6 +37,18 @@ func _process(_delta: float) -> void:
 		_round_2()
 	elif boss_health >= round_3_health:
 		_round_3()
+	
+	if Global.hiden_blue_fire_patforms == true:
+		$Node2D.hide()
+	else:
+		$Node2D.show()
+	
+	
+	if Global.boss_is_down == true:
+		$round_1/spawn_interval.stop()
+		$RichTextLabel.show()
+	
+	
 
 func _round_1():
 	if not spawn_ball or rest:
@@ -62,3 +78,7 @@ func _on_rest_timer_timeout() -> void:
 
 func _on_spawn_interval_timeout() -> void:
 	spawn_ball = 1
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	$AudioStreamPlayer2D.play()

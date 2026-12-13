@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dodcijwfcdon1"]
+
+[ext_resource type="Script" uid="uid://d3suqswuie76n" path="res://scenes/boss_level/new_spatula.gd" id="1_uu4xu"]
+[ext_resource type="Texture2D" uid="uid://p4g7kuhsy7qf" path="res://assets/Enemys/boss stuff/Spatula .png" id="2_iitui"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2lhar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iitui")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kbj4g"]
+radius = 24.896038
+height = 408.67944
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhar"]
+size = Vector2(196, 33)
+
+[node name="new_spatula" type="RigidBody2D" unique_id=1699368691]
+gravity_scale = 0.2
+script = ExtResource("1_uu4xu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1002986155]
+position = Vector2(126, 274)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_2lhar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1485596633]
+position = Vector2(64, -19.000002)
+rotation = 1.4800392
+shape = SubResource("CapsuleShape2D_kbj4g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=45483296]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2028986084]
+position = Vector2(-29, 17.5)
+shape = SubResource("RectangleShape2D_2lhar")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

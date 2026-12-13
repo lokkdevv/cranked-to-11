@@ -107,10 +107,7 @@ autoplay = "default"
 [node name="face_animation" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1637716635]
 position = Vector2(-618.6667, -32)
 sprite_frames = SubResource("SpriteFrames_kbj4g")
-animation = &"blue fire OOOO face"
 autoplay = "default"
-frame = 4
-frame_progress = 1.0
 
 [node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=1680792320]
 scale = Vector2(0.6666667, 0.6666667)

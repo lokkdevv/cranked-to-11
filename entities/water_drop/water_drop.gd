@@ -11,9 +11,10 @@ func _ready() -> void:
 
 var can_splat = false
 func _process(_delta: float) -> void:
+	pass
 	
-	if linear_velocity.y < 3 and can_splat == true:
-		hit_floor()
+	#if linear_velocity.y < 3 and can_splat == true:
+		#hit_floor()
 
 
 func hit_floor():
@@ -39,3 +40,13 @@ func take_damage(damage):
 
 func _on_timer_timeout() -> void:
 	can_splat = true
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	
+	if body.has_method("player_damage"):
+		body.player_damage(1)
+
+
+func _on_timer_2_timeout() -> void:
+	queue_free()
